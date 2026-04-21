@@ -581,22 +581,35 @@
     btn.textContent = 'Entrando na lista...';
     btn.disabled = true;
 
-    // ================================================
-    // SUBSTITUA ESTE BLOCO PELA SUA INTEGRAÇÃO REAL
-    // ================================================
-    // Exemplo com fetch:
-    //
-    // fetch('SUA_URL_AQUI', {
-    //   method: 'POST',
-    //   headers: { 'Content-Type': 'application/json' },
-    //   body: JSON.stringify({ name, email, phone, source: 'meta_ads', timestamp: new Date().toISOString() })
-    // })
-    // .then(res => { if(res.ok) showSuccess(); else throw new Error(); })
-    // .catch(() => { alert('Erro ao enviar. Tente novamente.'); btn.textContent = 'Quero acesso antecipado →'; btn.disabled = false; });
-
-    // Simulação (remova quando integrar):
-    setTimeout(() => showSuccess(), 800);
-    // ================================================
+    fetch('https://pxpkxqxuouvtandokzvw.supabase.co/rest/v1/waitlist', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB4cGt4cXh1b3V2dGFuZG9renZ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY3MTcyNDgsImV4cCI6MjA5MjI5MzI0OH0.sr3I7wo6QSXtshsLcJ6ceqKoyW5opF0kHyTpD-Paa-U',
+        'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB4cGt4cXh1b3V2dGFuZG9renZ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY3MTcyNDgsImV4cCI6MjA5MjI5MzI0OH0.sr3I7wo6QSXtshsLcJ6ceqKoyW5opF0kHyTpD-Paa-U',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        phone: phone || null,
+        source: 'meta_ads'
+      })
+    })
+    .then(res => {
+      if (res.ok) showSuccess();
+      else if (res.status === 409) {
+        alert('Esse e-mail já está na lista!');
+        btn.textContent = 'Quero acesso antecipado →';
+        btn.disabled = false;
+      }
+      else throw new Error('Erro');
+    })
+    .catch(() => {
+      alert('Erro ao enviar. Tente novamente.');
+      btn.textContent = 'Quero acesso antecipado →';
+      btn.disabled = false;
+    });
   }
 
   function showSuccess() {
